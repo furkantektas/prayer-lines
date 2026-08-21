@@ -7,8 +7,8 @@ servers:
     - <%= ENV['DEPLOY_HOST'] %>
 proxy:
   hosts:
-    - prayerlines.emushaf.net
-  ssl: true
+    - <%= ENV.fetch('PROXY_HOST', 'prayerlines.emushaf.net') %>
+  ssl: <%= ENV.fetch('PROXY_SSL', 'true') %>
   forward_headers: true
   healthcheck:
     path: "/"
